@@ -1,0 +1,12 @@
+uvicorn[standard]
+pandas 
+numpy 
+kagglehub[pandas-datasets]
+fastapi
+scikit-learn 
+joblib
+requests
+python-dotenv
+typing
+pydantic
+httpx

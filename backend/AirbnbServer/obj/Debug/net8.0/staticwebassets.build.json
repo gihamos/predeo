@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "G8uiZRwGJc9nK0FB6iarXnaIf7+WPQuGZINQR9J/yG8=",
+  "Source": "AirbnbServer",
+  "BasePath": "_content/AirbnbServer",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

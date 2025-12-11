@@ -1,0 +1,19 @@
+FROM python:3.12.12-alpine3.23
+LABEL version="1.0.0"
+LABEL app="airbnb_predict"
+LABEL autor="Taise De Thèse Nganga yabie"
+WORKDIR /airbnb_predict
+RUN apt-get update && \
+    apt-get install -y tzdata locales && \
+    ln -fs /usr/share/zoneinfo/Europe/Paris /etc/localtime && \
+    dpkg-reconfigure --frontend noninteractive tzdata && \
+    locale-gen fr_FR.UTF-8 && \
+    update-locale LANG=fr_FR.UTF-8
+
+ENV LANG=fr_FR.UTF-8
+ENV TZ=Europe/Paris
+COPY . /airbnb_predict
+RUN pip install --upgrade pip
+RUN pip install --ignore-installed -r requirements.txt
+EXPOSE 8000
+CMD ["uvicorn", "main:srv", "--host", "0.0.0.0", "--port", "8000"]
