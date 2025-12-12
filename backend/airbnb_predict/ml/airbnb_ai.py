@@ -146,7 +146,7 @@ def load_and_predict(input_vector):
     if not os.path.exists(model_path):
         train_and_save_model()
      
-    # Charge le modèle et les infos sauvegardées
+    # Chargement du modèle et les infos sauvegardées
     saved = joblib.load( model_path)
     model = saved["model"]
     expected_cols = saved["columns"]
@@ -169,13 +169,13 @@ def load_and_predict(input_vector):
     df["neighbourhood_te"] = df["neighbourhood_cleansed"].map(neigh_mapping)
     df["neighbourhood_te"].fillna(neigh_mapping.mean(), inplace=True)
 
-    # Supprimer la colonne brute
+    # Suppression de la colonne brute
     df = df.drop(columns=["neighbourhood_cleansed"])
 
     # Encodage One-Hot
     df_enc = pd.get_dummies(df, columns=["room_type","property_type"], drop_first=True, dtype=float)
 
-    # Réordonner les colonnes pour correspondre au modèle
+    # Réorganistion des colonnes pour correspondre au modèle
     for col in expected_cols:
         if col not in df_enc.columns:
             df_enc[col] = 0
@@ -186,29 +186,3 @@ def load_and_predict(input_vector):
     y_pred = np.expm1(y_pred_log)
 
     return y_pred
-
-
-# -------------------------------
-# 3. Test des fonctions
-# -------------------------------
-if __name__ == "__main__":
-    # Étape 1 : entraîner et sauvegarder le modèle
-   # train_and_save_model()
-
-    # Étape 2 : créer un exemple fictif pour tester la prédiction
-    exemple = {
-        "neighbourhood_cleansed": "Paris Centre",
-        "property_type": "Apartment",
-        "room_type": "Entire home/apt",
-        "accommodates": 1,
-        "bathrooms": 0,
-        "bedrooms": 1,
-        "beds": 1,
-        "latitude": 1.8566,
-        "longitude": 1.3522,
-        "review_scores_location": 9.0
-    }
-
-    # Étape 3 : prédire le prix
-    prediction = load_and_predict(exemple)
-    print("Prix prédit :", prediction[0])
